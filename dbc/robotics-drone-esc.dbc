@@ -1,0 +1,11 @@
+VERSION "1.0"
+BU_: FlightCtrl ESC_M1 ESC_M2
+
+BO_ 768 ESC1_Telemetry: 8 ESC_M1
+ SG_ MotorRPM : 0|16@1+ (1,0) [0|65000] "RPM" FlightCtrl
+ SG_ PhaseCurrent : 16|16@1- (0.01,0) [-300|300] "A" FlightCtrl
+ SG_ BusVoltage : 32|12@1+ (0.05,0) [0|200] "V" FlightCtrl
+ SG_ MosfetTemp : 44|8@1+ (1,-40) [-40|215] "degC" FlightCtrl
+ SG_ FaultFlags : 52|4@1+ (1,0) [0|15] "" FlightCtrl
+
+VAL_ 768 FaultFlags 0 "OK" 1 "OVER_CURRENT" 2 "OVER_TEMP" 4 "STALL" ;

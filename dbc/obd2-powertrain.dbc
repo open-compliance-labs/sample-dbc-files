@@ -1,0 +1,11 @@
+VERSION "1.0"
+BU_: ECU_Engine Cluster DiagTool
+
+BO_ 2015 OBD2_Request: 8 DiagTool
+ SG_ Mode : 8|8@1+ (1,0) [1|10] "" ECU_Engine
+ SG_ PID : 16|8@1+ (1,0) [0|255] "" ECU_Engine
+
+BO_ 2024 OBD2_Response: 8 ECU_Engine
+ SG_ EngineRPM : 24|16@0+ (0.25,0) [0|16383.75] "RPM" Cluster
+ SG_ VehicleSpeed : 40|8@1+ (1,0) [0|255] "km/h" Cluster
+ SG_ CoolantTemp : 48|8@1+ (1,-40) [-40|215] "degC" Cluster

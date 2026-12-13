@@ -1,0 +1,26 @@
+VERSION "2.4"
+NS_ :
+BS_:
+BU_: BMS Inverter VCU Charger
+
+BO_ 256 BMS_PackStatus: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.1,0) [0|800] "V" Inverter,VCU
+ SG_ PackCurrent : 16|16@1- (0.1,-500) [-500|500] "A" Inverter,VCU
+ SG_ PackSOC : 32|8@1+ (0.5,0) [0|100] "%" VCU,Charger
+ SG_ MaxCellTemp : 40|8@1- (1,-40) [-40|125] "degC" VCU
+ SG_ ContactorState : 48|3@1+ (1,0) [0|7] "" VCU
+ SG_ IsolationFault : 51|1@1+ (1,0) [0|1] "" VCU,Inverter
+
+BO_ 257 BMS_CellExtremes: 8 BMS
+ SG_ MaxCellVolt : 0|16@1+ (0.001,0) [0|5] "V" VCU
+ SG_ MinCellVolt : 16|16@1+ (0.001,0) [0|5] "V" VCU
+ SG_ CellDelta_mV : 32|16@1+ (1,0) [0|2000] "mV" VCU
+ SG_ BalanceActive : 48|1@1+ (1,0) [0|1] "" VCU
+
+BO_ 512 VCU_DriveCmd: 8 VCU
+ SG_ TorqueRequest : 7|16@0- (0.5,0) [-1000|1000] "Nm" Inverter
+ SG_ DriveMode : 23|4@0+ (1,0) [0|15] "" Inverter
+ SG_ AliveCounter : 56|4@1+ (1,0) [0|15] "" Inverter
+
+CM_ BO_ 256 "Primary 800V EV battery pack status broadcast at 100Hz";
+VAL_ 256 ContactorState 0 "OPEN" 1 "PRECHARGE" 2 "CLOSED" 3 "FAULT" ;

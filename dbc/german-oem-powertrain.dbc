@@ -1,0 +1,17 @@
+VERSION "DE-OEM-2026"
+BU_: MotorSG GetriebeSG BremseSG BMS_SG Kombi
+
+BO_ 384 Antrieb_Status: 8 MotorSG
+ SG_ Motordrehzahl : 0|16@1+ (0.25,0) [0|16000] "1/min" GetriebeSG,Kombi
+ SG_ Sollmoment : 16|12@1- (0.5,0) [-1000|1000] "Nm" GetriebeSG
+ SG_ Kuehlmitteltemp : 32|8@1+ (1,-40) [-40|215] "degC" Kombi
+ SG_ Fahrgeschwindigkeit : 40|12@1+ (0.1,0) [0|409.5] "km/h" BremseSG,Kombi
+ SG_ Kl15_Status : 52|1@1+ (1,0) [0|1] "" GetriebeSG,BremseSG
+ SG_ Warnlampe_Fehler : 53|3@1+ (1,0) [0|7] "" Kombi
+
+BO_ 400 Hochvolt_Batterie: 8 BMS_SG
+ SG_ Batteriespannung : 0|16@1+ (0.1,0) [0|900] "V" MotorSG,Kombi
+ SG_ Batteriestrom : 16|16@1- (0.1,0) [-600|600] "A" MotorSG
+ SG_ Ladezustand : 32|8@1+ (0.5,0) [0|100] "%" Kombi
+ SG_ Bremsdruck : 40|12@1+ (0.1,0) [0|250] "bar" MotorSG
+ SG_ Lenkwinkel : 52|12@1- (0.1,0) [-204.8|204.7] "deg" BremseSG
